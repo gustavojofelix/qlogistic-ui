@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>Assign packages to {{ data.driverName }}?</h2>
+
+<mat-dialog-content>
+  <p>
+    This will assign <b>all packages</b> in this order to the selected driver.
+  </p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="ok()">
+    <mat-icon>check</mat-icon>
+    Confirm
+  </button>
+</mat-dialog-actions>

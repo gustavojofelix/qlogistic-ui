@@ -1,0 +1,36 @@
+<svg class="lc" preserveAspectRatio="none" [attr.viewBox]="viewBox()">
+  <defs>
+    <linearGradient id="lc-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-opacity="0.35" style="stop-color: var(--brand)" />
+      <stop
+        offset="100%"
+        stop-opacity="0.02"
+        style="stop-color: var(--brand)"
+      />
+    </linearGradient>
+    <filter id="lc-soft">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- grid (x-axis only, subtle) -->
+  <g class="ticks">
+    <g *ngFor="let tk of xTicks()">
+      <line
+        *ngIf="tk.show"
+        [attr.x1]="tk.x"
+        y1="8"
+        [attr.x2]="tk.x"
+        y2="100%"
+        class="grid"
+      />
+      <text *ngIf="tk.show" [attr.x]="tk.x" y="100%" dy="-6" class="tick">
+        {{ tk.t }}
+      </text>
+    </g>
+  </g>
+
+  <!-- area + line -->
+  <path *ngIf="fill" [attr.d]="area()" class="area"></path>
+  <path [attr.d]="path()" class="line" filter="url(#lc-soft)"></path>
+</svg>

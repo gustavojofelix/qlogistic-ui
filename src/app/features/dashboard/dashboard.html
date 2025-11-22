@@ -1,0 +1,57 @@
+<section class="kpis">
+  <div
+    class="kpi"
+    *ngFor="let k of kpis"
+    [class.blue]="k.theme==='blue'"
+    [class.orange]="k.theme==='orange'"
+    [class.red]="k.theme==='red'"
+    [class.green]="k.theme==='green'"
+  >
+    <div class="kpi__icon">
+      <app-icon [name]="k.icon" [size]="38"></app-icon>
+    </div>
+    <div class="kpi__label">{{ ('dashboard.kpi.' + k.key) | transloco }}</div>
+    <div class="kpi__value">{{ k.value }}</div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="panel big">
+    <h3>{{ 'dashboard.revenue.title' | transloco }}</h3>
+    <small class="muted">{{ 'dashboard.revenue.subtitle' | transloco }}</small>
+
+    <app-line-chart
+      [data]="revenue"
+      [labels]="revenueLabels"
+      [height]="260"
+    ></app-line-chart>
+
+    <div class="legend">
+      <div>
+        <span class="dot"></span>
+        {{ 'dashboard.revenue.legend.earnings' | transloco }}
+        <strong>$48,820</strong>
+      </div>
+      <div>
+        <span class="dot alt"></span>
+        {{ 'dashboard.revenue.legend.expense' | transloco }}
+        <strong>$26,498</strong>
+      </div>
+    </div>
+
+    <button class="btn">
+      {{ 'dashboard.revenue.viewReport' | transloco }}
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>{{ 'dashboard.yearly.title' | transloco }}</h3>
+    <div class="ring"></div>
+    <small class="muted">{{ 'dashboard.yearly.delta' | transloco }}</small>
+  </div>
+
+  <div class="panel">
+    <h3>{{ 'dashboard.monthly.title' | transloco }}</h3>
+    <app-sparkline [data]="monthlyEarnings"></app-sparkline>
+  </div>
+</section>

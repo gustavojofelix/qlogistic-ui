@@ -1,0 +1,187 @@
+<form class="container" [formGroup]="form" (ngSubmit)="next()">
+  <div class="toolbar">
+    <h3>Order Details</h3>
+    <div class="toolbar-actions">
+      <button mat-stroked-button type="button" (click)="createCustomer()">
+        <mat-icon>person_add</mat-icon>
+        New Customer
+      </button>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Basic info -->
+  <div class="grid two-col">
+    <mat-form-field appearance="fill">
+      <mat-label>Customer</mat-label>
+      <mat-select formControlName="customerId" required>
+        <mat-option *ngFor="let c of customers()" [value]="c.id"
+          >{{ c.name }}</mat-option
+        >
+      </mat-select>
+      <mat-error *ngIf="form.get('customerId')?.hasError('required')">
+        Customer is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Service Type</mat-label>
+      <mat-select formControlName="serviceType" required>
+        <mat-option *ngFor="let s of serviceTypes" [value]="s"
+          >{{ s }}</mat-option
+        >
+      </mat-select>
+      <mat-error *ngIf="form.get('serviceType')?.hasError('required')">
+        Service type is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Reference</mat-label>
+      <input
+        matInput
+        formControlName="reference"
+        placeholder="Optional reference"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Pickup Date</mat-label>
+      <input
+        aria-label="Pickup Date"
+        matInput
+        [matDatepicker]="picker"
+        formControlName="pickupDate"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <!-- Addresses -->
+  <div class="section-header">
+    <h4>Pickup Address</h4>
+    <button mat-button type="button" (click)="copyPickupToDelivery()">
+      <mat-icon>content_copy</mat-icon>
+      Copy → Delivery
+    </button>
+  </div>
+
+  <div class="grid two-col" formGroupName="pickupAddress">
+    <mat-form-field appearance="fill">
+      <mat-label>Line 1</mat-label>
+      <input aria-label="Line 1" matInput formControlName="line1" required />
+      <mat-error *ngIf="pickupAddress.get('line1')?.hasError('required')">
+        Line 1 is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Line 2</mat-label>
+      <input aria-label="Line 2" matInput formControlName="line2" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>City</mat-label>
+      <input aria-label="City" matInput formControlName="city" required />
+      <mat-error *ngIf="pickupAddress.get('city')?.hasError('required')">
+        City is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>State</mat-label>
+      <input aria-label="State" matInput formControlName="state" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Postal Code</mat-label>
+      <input aria-label="Postal Code" matInput formControlName="postalCode" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Country</mat-label>
+      <input aria-label="Country" matInput formControlName="country" required />
+      <mat-error *ngIf="pickupAddress.get('country')?.hasError('required')">
+        Country is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="section-header mt">
+    <h4>Delivery Address</h4>
+  </div>
+
+  <div class="grid two-col" formGroupName="deliveryAddress">
+    <mat-form-field appearance="fill">
+      <mat-label>Line 1</mat-label>
+      <input aria-label="Line 1" matInput formControlName="line1" required />
+      <mat-error *ngIf="deliveryAddress.get('line1')?.hasError('required')">
+        Line 1 is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Line 2</mat-label>
+      <input aria-label="Line 2" matInput formControlName="line2" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>City</mat-label>
+      <input aria-label="City" matInput formControlName="city" required />
+      <mat-error *ngIf="deliveryAddress.get('city')?.hasError('required')">
+        City is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>State</mat-label>
+      <input aria-label="State" matInput formControlName="state" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Postal Code</mat-label>
+      <input aria-label="Postal Code" matInput formControlName="postalCode" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Country</mat-label>
+      <input aria-label="Country" matInput formControlName="country" required />
+      <mat-error *ngIf="deliveryAddress.get('country')?.hasError('required')">
+        Country is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- Notes / flags -->
+  <div class="grid one-col">
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Notes</mat-label>
+      <textarea
+        aria-label="Notes"
+        title="Notes"
+        placeholder="Notes"
+        matInput
+        rows="3"
+        formControlName="notes"
+      ></textarea>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="priority">Priority order</mat-checkbox>
+  </div>
+
+  <!-- Actions -->
+  <div class="footer">
+    <button
+      mat-stroked-button
+      color="primary"
+      type="submit"
+      [disabled]="form.invalid"
+      matStepperNext
+    >
+      Next
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</form>

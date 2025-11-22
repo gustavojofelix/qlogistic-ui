@@ -1,0 +1,4 @@
+<!-- src/app/shared/ui/top-nav-lang/top-nav-lang.html -->
+<select title="lang" [value]="lang.active" (change)="change($event)">
+  <option *ngFor="let l of lang.langs" [value]="l">{{ l | uppercase }}</option>
+</select>

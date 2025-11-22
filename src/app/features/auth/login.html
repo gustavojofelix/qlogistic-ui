@@ -1,0 +1,48 @@
+<div class="auth-shell">
+  <!-- Left side -->
+  <section class="auth-hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <!-- Use your actual logo if you have one -->
+        <img
+          src="assets/logo.svg"
+          alt="QLogistics"
+          onerror="this.replaceWith(document.createTextNode('QLogistics'))"
+        />
+      </div>
+
+      <!-- Decorative image -->
+      <img
+        class="hero-img"
+        src="assets/illustrations/login-hero.png"
+        alt="Logistics illustration"
+      />
+    </div>
+  </section>
+
+  <!-- Right side -->
+  <section class="auth-card">
+    <div class="card">
+      <h1>Login</h1>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>Email *</label>
+        <input type="email" formControlName="email" />
+
+        <label>Password *</label>
+        <input type="password" formControlName="password" />
+
+        <button [disabled]="form.invalid || loading">
+          {{ loading ? 'Signing in…' : 'Login' }}
+        </button>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+      </form>
+
+      <p class="muted">
+        Don't have an account yet?
+        <a routerLink="/register">Register</a>
+      </p>
+    </div>
+  </section>
+</div>

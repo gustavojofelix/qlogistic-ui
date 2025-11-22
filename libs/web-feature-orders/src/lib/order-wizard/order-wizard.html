@@ -1,0 +1,52 @@
+<div class="wizard-header">
+  <h2>New Order</h2>
+  <div class="spacer"></div>
+  <button mat-button (click)="cancel()">Cancel</button>
+</div>
+
+<mat-progress-bar *ngIf="loading()" mode="indeterminate"></mat-progress-bar>
+
+<mat-horizontal-stepper linear>
+  <!-- Step 1 -->
+  <mat-step label="Order Details" [completed]="detailsDone()">
+    <lib-step-order-details
+      (done)="onDetailsDone($event)"
+    ></lib-step-order-details>
+    <!-- Back button for Step 1: optional (acts like Cancel) -->
+    <div class="step-nav">
+      <button mat-button (click)="cancel()">Back</button>
+    </div>
+  </mat-step>
+
+  <!-- Step 2 -->
+  <mat-step
+    label="Packages"
+    [completed]="packagesDone()"
+    [editable]="hasOrderId"
+  >
+    <ng-container *ngIf="hasOrderId">
+      <lib-step-order-packages
+        [orderId]="orderId()!"
+        (done)="onPackagesDone()"
+      ></lib-step-order-packages>
+      <div class="step-nav">
+        <button mat-button matStepperPrevious>Back</button>
+        <!-- back in stepper -->
+      </div>
+    </ng-container>
+  </mat-step>
+
+  <!-- Step 3 -->
+  <mat-step label="Journey" [completed]="hasOrderId">
+    <ng-container *ngIf="hasOrderId">
+      <lib-step-order-journey
+        [orderId]="orderId()!"
+        (finish)="onFinish()"
+      ></lib-step-order-journey>
+      <div class="step-nav">
+        <button mat-button matStepperPrevious>Back</button>
+        <!-- back in stepper -->
+      </div>
+    </ng-container>
+  </mat-step>
+</mat-horizontal-stepper>

@@ -1,0 +1,15 @@
+service:
+  configuration_bucket: qubit-infrastructure-state
+  domain: dev.qlogistical.com
+  name: api
+  version: latest
+  type: app
+  task_count: 1
+  cpu: 256
+  memory: 512
+  logs_retention: 1
+  container_port: 8080
+  health_check_path: '/api/health'
+  deploy: true
+  env_vars:
+    PORT: 8080

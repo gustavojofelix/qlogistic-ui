@@ -1,0 +1,61 @@
+{
+  "nav": { "dashboard": "Tableau de bord", "orders": "Commandes", "drivers": "Chauffeurs", "tracking": "Suivi" },
+  "ui": { "toggleTheme": "Changer de thème", "logout": "Déconnexion", "account": "Compte", "profile": "Profil", "preferences": "Préférences" },
+  "lang": { "label": "Langue", "en": "Anglais", "es": "Espagnol", "fr": "Français" },
+  
+  "side": {
+    "section": {
+      "operations": "Opérations",
+      "accounting": "Comptabilité",
+      "informational": "Information"
+    },
+    "item": {
+      "notifications": "Notifications",
+      "emails": "E-mails",
+      "orders": "Commandes",
+      "tracking": "Suivi",
+      "drivers": "Chauffeurs",
+      "vehicles": "Véhicules",
+      "fuelCards": "Cartes carburant",
+      "acctNotifications": "Notifications",
+      "driversPay": "Paie des chauffeurs",
+      "company": "Entreprise",
+      "contracts": "Contrats",
+      "driver": "Chauffeur"
+    },
+    "welcome": {
+      "title": "Bienvenue",
+      "subtitle": "Bonne prise de service"
+    }
+  },
+  
+  "dashboard": {
+    "kpi": {
+      "employees": "Employés",
+      "clients": "Clients",
+      "projects": "Projets",
+      "events": "Événements",
+      "payroll": "Paie",
+      "reports": "Rapports"
+    },
+    "revenue": {
+      "title": "Mises à jour des revenus",
+      "subtitle": "Aperçu du bénéfice",
+      "legend": {
+        "earnings": "Revenus ce mois",
+        "expense": "Dépenses ce mois"
+      },
+      "viewReport": "Voir le rapport complet"
+    },
+    "yearly": {
+      "title": "Répartition annuelle",
+      "delta": "+9% l'an dernier"
+    },
+    "monthly": {
+      "title": "Gains mensuels"
+    }
+  }
+}
+
+
+

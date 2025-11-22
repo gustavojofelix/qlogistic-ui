@@ -1,0 +1,89 @@
+<div class="container">
+  <div class="toolbar">
+    <h3>Packages ({{ rows().length }})</h3>
+    <div class="toolbar-actions">
+      <button
+        mat-stroked-button
+        color="primary"
+        (click)="add()"
+        aria-label="Add package"
+      >
+        <mat-icon>add</mat-icon>
+        Add Package
+      </button>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="helper" *ngIf="!hasRows()">
+    No packages yet — click <b>Add Package</b> to create the first one.
+  </div>
+
+  <table
+    mat-table
+    [dataSource]="rows()"
+    class="mat-elevation-z1"
+    aria-label="Packages table"
+  >
+    <ng-container matColumnDef="label">
+      <th mat-header-cell *matHeaderCellDef>Label</th>
+      <td mat-cell *matCellDef="let p">{{ p.label }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="weightKg">
+      <th mat-header-cell *matHeaderCellDef>Weight (kg)</th>
+      <td mat-cell *matCellDef="let p">{{ p.weightKg ?? '—' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="dimensions">
+      <th mat-header-cell *matHeaderCellDef>Dimensions</th>
+      <td mat-cell *matCellDef="let p">{{ p.dimensions || '—' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let p">{{ p.status || 'Pending' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef class="text-right">Actions</th>
+      <td mat-cell *matCellDef="let p" class="text-right">
+        <button
+          mat-icon-button
+          (click)="edit(p)"
+          aria-label="Edit package"
+          matTooltip="Edit"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          color="warn"
+          (click)="delete(p)"
+          aria-label="Delete package"
+          matTooltip="Delete"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="sticky"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div class="footer">
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="next()"
+      [disabled]="!hasRows()"
+      aria-label="Next step"
+      matStepperNext
+    >
+      Next
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>

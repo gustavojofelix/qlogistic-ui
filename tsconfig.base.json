@@ -1,0 +1,18 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    //"emitDecoratorMetadata": false,
+    "strict": true,
+    "target": "ES2022",
+    "module": "es2022",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@qlogistical/web-feature-orders": ["libs/web-feature-orders/src/index.ts"],
+      "@qlogistics/shared/models": ["libs/shared/models/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

@@ -1,0 +1,13 @@
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.wizard-header .spacer {
+  flex: 1;
+}
+mat-horizontal-stepper {
+  display: block;
+  margin-top: 8px;
+}

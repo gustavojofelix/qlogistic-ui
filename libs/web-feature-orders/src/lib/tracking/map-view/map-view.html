@@ -1,0 +1,71 @@
+<google-map
+  height="420px"
+  width="100%"
+  [center]="center"
+  [zoom]="zoom"
+  [mapTypeId]="mapTypeId"
+>
+  <!-- Start/End markers + polyline for each journey -->
+  <ng-container *ngFor="let j of journeys; let i = index">
+    <!-- Start marker -->
+    <map-marker
+      #start="mapMarker"
+      [position]="j.start"
+      [options]="{
+        title: 'Journey ' + j.id + ' Start',
+        icon: { path: google.maps.SymbolPath.CIRCLE, scale: 7, fillColor: '#10b981', fillOpacity: 1, strokeColor: '#0f8a67', strokeWeight: 2 }
+      }"
+      (mapClick)="openInfo(start, 'Start of ' + j.id)"
+    ></map-marker>
+
+    <!-- End marker -->
+    <map-marker
+      #end="mapMarker"
+      [position]="j.end"
+      [options]="{
+        title: 'Journey ' + j.id + ' End',
+        icon: { path: google.maps.SymbolPath.CIRCLE, scale: 7, fillColor: '#ef4444', fillOpacity: 1, strokeColor: '#b91c1c', strokeWeight: 2 }
+      }"
+      (mapClick)="openInfo(end, 'End of ' + j.id)"
+    ></map-marker>
+
+    <!-- Route polyline (if provided) -->
+    <map-polyline
+      *ngIf="j.path?.length"
+      [path]="j.path!"
+      [options]="{
+        strokeColor: colors[i % colors.length],
+        strokeOpacity: 0.9,
+        strokeWeight: 4
+      }"
+    ></map-polyline>
+  </ng-container>
+
+  <!-- Optional: final destination marker (end of last journey) -->
+  <ng-container *ngIf="journeys.length as n">
+    <map-marker
+      #final="mapMarker"
+      [position]="journeys[n-1].end"
+      [options]="{
+        title: 'Package Final Destination',
+        icon: {
+          path: google.maps.SymbolPath.BACKWARD_CLOSED_ARROW,
+          scale: 6,
+          fillColor: '#111827',
+          fillOpacity: 1,
+          strokeColor: '#ffffff',
+          strokeWeight: 2
+        }
+      }"
+      (mapClick)="openInfo(final, 'Final destination')"
+    ></map-marker>
+  </ng-container>
+
+  <map-info-window>{{ infoContent }}</map-info-window>
+</google-map>
+
+<!-- Legend -->
+<div class="legend">
+  <span class="dot start"></span> Start <span class="dot end"></span> End
+  <span class="hint">Each journey has its own color</span>
+</div>

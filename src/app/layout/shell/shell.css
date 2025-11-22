@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+/* tune to your real values */
+:root {
+  --topnav-height: 56px;
+  --sidenav-width: 240px;
+}
+
+/* The strip under the top nav */
+.wrap {
+  display: grid;
+  grid-template-columns: var(--sidenav-width) 1fr;
+  min-height: calc(100vh - var(--topnav-height));
+}
+
+/* Left column (the <app-side-nav> host). Its internal .side is sticky already. */
+app-side-nav {
+  display: block; /* ensure it occupies the left column */
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+}
+
+/* Right column content area (where <router-outlet> renders pages) */
+.main {
+  min-width: 0; /* prevents overflow with wide content */
+  overflow: auto; /* scroll only the content area */
+  padding: 16px; /* page padding */
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0));
+}
+
+/* Optional: constrain very wide page content like the wizard/stepper */
+.main > * {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Stepper polish (optional) */
+mat-horizontal-stepper {
+  display: block;
+  margin-top: 8px;
+}

@@ -1,0 +1,58 @@
+<div class="container" [formGroup]="form">
+  <div class="toolbar">
+    <h3>Journey & Driver</h3>
+  </div>
+
+  <mat-progress-bar *ngIf="loading()" mode="indeterminate"></mat-progress-bar>
+
+  <mat-divider></mat-divider>
+
+  <div class="grid two-col">
+    <mat-form-field appearance="fill">
+      <mat-label>Driver</mat-label>
+      <mat-select formControlName="driverId" required>
+        <mat-option *ngFor="let d of drivers()" [value]="d.id"
+          >{{ d.name }}</mat-option
+        >
+      </mat-select>
+      <mat-error *ngIf="driverIdCtrl.hasError('required')">
+        Driver is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Start Date</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        formControlName="startDate"
+        aria-label="Start Date"
+      />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Notes</mat-label>
+    <textarea
+      matInput
+      rows="3"
+      formControlName="notes"
+      aria-label="Notes"
+    ></textarea>
+  </mat-form-field>
+
+  <div class="footer">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="assignAll()"
+      [disabled]="form.invalid || loading()"
+      aria-label="Assign all packages to selected driver"
+    >
+      <mat-icon>assignment_turned_in</mat-icon>
+      Assign all packages to driver
+    </button>
+  </div>
+</div>

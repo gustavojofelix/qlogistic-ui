@@ -1,0 +1,7 @@
+{
+  "orders": {
+    "wizard": { "title": "Criar Encomenda", "next": "Avançar", "back": "Voltar", "finish": "Concluir" },
+    "details": { "customer": "Cliente", "serviceType": "Tipo de Serviço" }
+  }
+}
+

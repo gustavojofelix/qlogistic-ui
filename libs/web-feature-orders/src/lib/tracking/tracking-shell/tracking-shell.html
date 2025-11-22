@@ -1,0 +1,13 @@
+<div class="wrap">
+  <aside class="left">
+    <lib-package-list
+      [items]="packages()"
+      [selectedId]="selectedId()"
+      (select)="onSelect($event)"
+    ></lib-package-list>
+  </aside>
+
+  <section class="right" *ngIf="selectedId() as id">
+    <lib-tracking-panel [packageId]="id"></lib-tracking-panel>
+  </section>
+</div>

@@ -1,0 +1,235 @@
+name: Build & Deploy Angular to ECS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - develop
+      - staging
+  pull_request:
+    branches:
+      - develop
+      - master
+      - staging
+
+jobs:
+  build:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+
+    env:
+      SERVICE_NAME: '${{ vars.SERVICE_NAME }}'
+      NODE_VERSION: 18
+
+    steps:
+      - name: 🧾 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 📦 Install yq (Go version)
+        run: |
+          sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/local/bin/yq
+          sudo chmod +x /usr/local/bin/yq
+          yq --version
+
+      - name: 🧠 Infer environment from branch
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main) ENVIRONMENT="prod" ;;
+            master) ENVIRONMENT="prod" ;;
+            stg) ENVIRONMENT="stg" ;;
+            staging) ENVIRONMENT="stg" ;;
+            *) ENVIRONMENT="dev" ;;
+          esac
+          echo "ENVIRONMENT=$ENVIRONMENT" >> "$GITHUB_ENV"
+
+      - name: 🔐 Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Get service name from YAML
+        id: name
+        run: |
+          SERVICE_NAME=$(yq e '.service.name' "./.iac/${ENVIRONMENT}.yaml" | tr '[:upper:]' '[:lower:]')
+          echo "lower=$SERVICE_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Get S3 configuration bucket name
+        id: s3_bucket
+        run: |
+          BUCKET_NAME=$(yq e '.service.configuration_bucket' "./.iac/${ENVIRONMENT}.yaml")
+          echo "bucket_name=$BUCKET_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: 🏗️ Ensure ECR repository exists
+        run: |
+          aws ecr describe-repositories --repository-names "${{ steps.name.outputs.lower }}" >/dev/null 2>&1 || \
+          aws ecr create-repository --repository-name "${{ steps.name.outputs.lower }}"
+
+      - name: 🔐 Authenticate Docker to ECR
+        run: |
+          aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin ${{ secrets.ECR_REGISTRY }}
+
+      - name: 🏷️ Set image URI
+        id: set_image_uri
+        run: |
+          IMAGE_URI="${{ secrets.ECR_REGISTRY }}/${{ steps.name.outputs.lower }}:${GITHUB_SHA}"
+          echo "image_uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
+
+      - name: 🔍 Extract VITE_ env vars
+        id: extract_env_vars
+        run: |
+          CONFIG_FILE=".iac/${ENVIRONMENT}.yaml"
+
+          echo "Using config file: $CONFIG_FILE"
+
+          VITE_BUILD_ARGS=""
+          while IFS="=" read -r key value; do
+            echo "$key=$value"
+            echo "$key=$value" >> $GITHUB_ENV
+            VITE_BUILD_ARGS+="--build-arg $key=$value "
+          done < <(yq '.service.env_vars | to_entries[] | select(.key | test("^VITE_")) | "\(.key)=\(.value)"' "$CONFIG_FILE")
+
+          echo "VITE_BUILD_ARGS=$VITE_BUILD_ARGS" >> "$GITHUB_OUTPUT"
+
+      - name: 🐳 Build Docker image
+        run: |
+          echo "Building Docker image: ${{ steps.set_image_uri.outputs.image_uri }}"
+          IMAGE_NAME="${{ secrets.ECR_REGISTRY }}/${{ env.SERVICE_NAME }}"
+          docker build ${{ steps.extract_env_vars.outputs.VITE_BUILD_ARGS }} -t "${{ steps.set_image_uri.outputs.image_uri }}" .
+
+      - name: 🗑️ Delete existing images in ECR
+        if: env.ENVIRONMENT == 'dev' || env.ENVIRONMENT == 'stg'
+        run: |
+          IMAGE_REPO="${{ steps.name.outputs.lower }}"
+          EXISTING_IMAGES=$(aws ecr list-images --repository-name "$IMAGE_REPO" --query 'imageIds[*]' --output json)
+          if [ "$EXISTING_IMAGES" != "[]" ]; then
+            echo "$EXISTING_IMAGES" | aws ecr batch-delete-image --repository-name "$IMAGE_REPO" --image-ids file://<(echo "$EXISTING_IMAGES")
+          else
+            echo "No existing images to delete."
+          fi
+
+      - name: 🚀 Push Docker image to ECR
+        run: |
+          echo "Pushing Docker image: ${{ steps.set_image_uri.outputs.image_uri }}"
+          docker push "${{ steps.set_image_uri.outputs.image_uri }}"
+
+      - name: 📤 Deploy to ECS
+        uses: ./.github/actions/ecs-deploy
+        with:
+          action: 'deploy'
+          environment: ${{ env.ENVIRONMENT }}
+          service_path: .
+          image_uri: '${{ steps.set_image_uri.outputs.image_uri }}'
+          aws_region: ${{ secrets.AWS_REGION }}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GH_PLATFORM_TOKEN }}
+          CONFIG_BUCKET_NAME: ${{ steps.s3_bucket.outputs.bucket_name }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          ENVIRONMENT: ${{ env.ENVIRONMENT }}
+          SERVICE_PATH: .
+          IMAGE_URI: '${{ steps.set_image_uri.outputs.image_uri }}'
+
+  build_api:
+    name: Build and Deploy API
+    runs-on: ubuntu-latest
+
+    env:
+      SERVICE_NAME: '${{ vars.API_SERVICE_NAME || 'api' }}'
+      NODE_VERSION: 18
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install yq (Go version)
+        run: |
+          sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/local/bin/yq
+          sudo chmod +x /usr/local/bin/yq
+          yq --version
+
+      - name: Infer environment from branch
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main) ENVIRONMENT="prod" ;;
+            master) ENVIRONMENT="prod" ;;
+            stg) ENVIRONMENT="stg" ;;
+            staging) ENVIRONMENT="stg" ;;
+            *) ENVIRONMENT="dev" ;;
+          esac
+          echo "ENVIRONMENT=$ENVIRONMENT" >> "$GITHUB_ENV"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Get API service name from YAML
+        id: api_name
+        run: |
+          SERVICE_NAME=$(yq e '.service.name' "./api/.iac/${ENVIRONMENT}.yaml" | tr '[:upper:]' '[:lower:]')
+          echo "lower=$SERVICE_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Get S3 configuration bucket name (API)
+        id: api_s3_bucket
+        run: |
+          BUCKET_NAME=$(yq e '.service.configuration_bucket' "./api/.iac/${ENVIRONMENT}.yaml")
+          echo "bucket_name=$BUCKET_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure API ECR repository exists
+        run: |
+          aws ecr describe-repositories --repository-names "${{ steps.api_name.outputs.lower }}" >/dev/null 2>&1 || \
+          aws ecr create-repository --repository-name "${{ steps.api_name.outputs.lower }}"
+
+      - name: Authenticate Docker to ECR
+        run: |
+          aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin ${{ secrets.ECR_REGISTRY }}
+
+      - name: Set API image URI
+        id: api_set_image_uri
+        run: |
+          IMAGE_URI="${{ secrets.ECR_REGISTRY }}/${{ steps.api_name.outputs.lower }}:${GITHUB_SHA}"
+          echo "image_uri=$IMAGE_URI" >> "$GITHUB_OUTPUT"
+
+      - name: Build API Docker image
+        run: |
+          echo "Building API Docker image: ${{ steps.api_set_image_uri.outputs.image_uri }}"
+          docker build -f Dockerfile.api -t "${{ steps.api_set_image_uri.outputs.image_uri }}" .
+
+      - name: Delete existing API images in ECR (dev/stg)
+        if: env.ENVIRONMENT == 'dev' || env.ENVIRONMENT == 'stg'
+        run: |
+          IMAGE_REPO="${{ steps.api_name.outputs.lower }}"
+          EXISTING_IMAGES=$(aws ecr list-images --repository-name "$IMAGE_REPO" --query 'imageIds[*]' --output json)
+          if [ "$EXISTING_IMAGES" != "[]" ]; then
+            echo "$EXISTING_IMAGES" | aws ecr batch-delete-image --repository-name "$IMAGE_REPO" --image-ids file://<(echo "$EXISTING_IMAGES")
+          else
+            echo "No existing images to delete."
+          fi
+
+      - name: Push API Docker image to ECR
+        run: |
+          echo "Pushing API Docker image: ${{ steps.api_set_image_uri.outputs.image_uri }}"
+          docker push "${{ steps.api_set_image_uri.outputs.image_uri }}"
+
+      - name: Deploy API to ECS
+        uses: ./.github/actions/ecs-deploy
+        with:
+          action: 'deploy'
+          environment: ${{ env.ENVIRONMENT }}
+          service_path: api
+          image_uri: '${{ steps.api_set_image_uri.outputs.image_uri }}'
+          aws_region: ${{ secrets.AWS_REGION }}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GH_PLATFORM_TOKEN }}
+          CONFIG_BUCKET_NAME: ${{ steps.api_s3_bucket.outputs.bucket_name }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          ENVIRONMENT: ${{ env.ENVIRONMENT }}
+          SERVICE_PATH: api
+          IMAGE_URI: '${{ steps.api_set_image_uri.outputs.image_uri }}'

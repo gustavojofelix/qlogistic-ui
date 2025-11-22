@@ -1,0 +1,27 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+      args:
+        APP_NAME: api # Nx project name
+        OUTPUT_PATH_API: dist/api # <- set from api project.json
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+    expose:
+      - '8080'
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: qlogistical # Nx project name
+        OUTPUT_PATH_WEB: dist/qlogistical/browser # <- Angular application builder output
+    depends_on:
+      - api
+    ports:
+      - '8080:8080'

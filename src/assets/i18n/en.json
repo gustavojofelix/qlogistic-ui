@@ -1,0 +1,62 @@
+{
+  "nav": { "dashboard": "Dashboard", "orders": "Orders", "drivers": "Drivers", "tracking": "Tracking" },
+  "ui": { "toggleTheme": "Toggle theme", "logout": "Logout", "account": "Account", "profile": "Profile", "preferences": "Preferences" },
+  "lang": { "label": "Language", "en": "English", "pt": "Português" },
+  
+  "side": {
+    "section": {
+      "operations": "Operations",
+      "accounting": "Accounting",
+      "informational": "Information"
+    },
+    "item": {
+      "notifications": "Notifications",
+      "emails": "Emails",
+      "orders": "Orders",
+      "tracking": "Tracking",
+      "drivers": "Drivers",
+      "vehicles": "Vehicles",
+      "fuelCards": "Fuel Cards",
+      "acctNotifications": "Notifications",
+      "driversPay": "Drivers Pay",
+      "company": "Company",
+      "contracts": "Contracts",
+      "driver": "Driver"
+    },
+    "welcome": {
+      "title": "Welcome",
+      "subtitle": "Have a great shift"
+    }
+  },
+  
+  "dashboard": {
+    "kpi": {
+      "employees": "Employees",
+      "clients": "Clients",
+      "projects": "Projects",
+      "events": "Events",
+      "payroll": "Payroll",
+      "reports": "Reports"
+    },
+    "revenue": {
+      "title": "Revenue Updates",
+      "subtitle": "Overview of Profit",
+      "legend": {
+        "earnings": "Earnings this month",
+        "expense": "Expense this month"
+      },
+      "viewReport": "View Full Report"
+    },
+    "yearly": {
+      "title": "Yearly Breakup",
+      "delta": "+9% last year"
+    },
+    "monthly": {
+      "title": "Monthly Earnings"
+    }
+  }
+}
+
+
+
+

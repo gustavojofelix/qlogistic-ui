@@ -1,0 +1,29 @@
+<div class="header">
+  <h3>Packages</h3>
+  <div class="search">
+    <mat-icon>search</mat-icon>
+    <input type="text" placeholder="Search…" />
+  </div>
+</div>
+
+<div class="list">
+  <button
+    class="row"
+    *ngFor="let p of filtered()"
+    [class.active]="p.id === selectedId"
+    (click)="onSelect(p.id)"
+  >
+    <div class="meta">
+      <div class="id">{{ p.id }}</div>
+      <div class="label">{{ p.label }}</div>
+      <div class="sub">Driver: {{ p.driver }} • {{ p.lastUpdate }}</div>
+    </div>
+    <span
+      class="badge"
+      [class.ok]="p.status==='Delivered'"
+      [class.warn]="p.status==='Delayed'"
+    >
+      {{ p.status }}
+    </span>
+  </button>
+</div>

@@ -1,0 +1,15 @@
+node_modules
+dist
+.tmp
+.tmp_cache
+.nx
+.git
+.gitignore
+Dockerfile*
+docker-compose*.yml
+.vscode
+coverage
+**/*.log
+**/*.local.*
+**/*.env
+apps/**/.angular/cache

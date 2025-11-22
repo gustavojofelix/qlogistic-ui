@@ -1,0 +1,119 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand img {
+  height: 24px;
+}
+.primary a {
+  color: var(--muted);
+  text-decoration: none;
+  margin: 0 8px;
+  font-size: 14px;
+}
+.primary a:hover {
+  color: var(--text);
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon {
+  height: 34px;
+  width: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+}
+.profile {
+  position: relative;
+}
+.avatar {
+  height: 34px;
+  width: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+.avatar img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.menu {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  min-width: 220px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 8px;
+}
+.menu .meta {
+  padding: 8px 10px;
+}
+.menu a,
+.menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+}
+.menu a:hover,
+.menu button:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+html.dark .menu a:hover,
+html.dark .menu button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* visually-hidden utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lang-picker select {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+}

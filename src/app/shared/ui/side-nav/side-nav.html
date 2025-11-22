@@ -1,0 +1,35 @@
+<aside class="side">
+  <div class="brand-row">
+    <img
+      src="/logo.svg"
+      alt="QLogistics"
+      onerror="this.replaceWith(document.createTextNode('QLogistics'))"
+    />
+  </div>
+
+  <div class="sec" *ngFor="let s of sections">
+    <div class="title">{{ ('side.section.' + s.key) | transloco }}</div>
+
+    <nav class="list">
+      <a
+        *ngFor="let i of s.items"
+        [routerLink]="i.link"
+        routerLinkActive="active"
+        [attr.aria-label]="('side.item.' + i.key) | transloco"
+      >
+        <span class="ico">{{ i.icon }}</span>
+        <span class="lbl">{{ ('side.item.' + i.key) | transloco }}</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="push"></div>
+
+  <div class="welcome">
+    <div class="avatar">😊</div>
+    <div class="meta">
+      <div class="hi">{{ 'side.welcome.title' | transloco }}</div>
+      <small>{{ 'side.welcome.subtitle' | transloco }}</small>
+    </div>
+  </div>
+</aside>

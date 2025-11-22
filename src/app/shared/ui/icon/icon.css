@@ -1,0 +1,4 @@
+.i {
+  display: block;
+  color: var(--accent, var(--brand));
+}

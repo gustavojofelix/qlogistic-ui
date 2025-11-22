@@ -1,0 +1,62 @@
+
+{
+  "nav": { "dashboard": "Painel", "orders": "Pedidos", "drivers": "Motoristas", "tracking": "Rastreamento" },
+  "ui": { "toggleTheme": "Alternar tema", "logout": "Sair", "account": "Conta", "profile": "Perfil", "preferences": "Preferências" },
+  "lang": { "label": "Idioma", "en": "Inglês", "pt": "Português" },
+  
+  "side": {
+    "section": {
+      "operations": "Operaciones",
+      "accounting": "Contabilidad",
+      "informational": "Información"
+    },
+    "item": {
+      "notifications": "Notificaciones",
+      "emails": "Correos",
+      "orders": "Pedidos",
+      "tracking": "Seguimiento",
+      "drivers": "Conductores",
+      "vehicles": "Vehículos",
+      "fuelCards": "Tarjetas de combustible",
+      "acctNotifications": "Notificaciones",
+      "driversPay": "Pago de conductores",
+      "company": "Empresa",
+      "contracts": "Contratos",
+      "driver": "Conductor"
+    },
+    "welcome": {
+      "title": "Bienvenido",
+      "subtitle": "Que tengas un gran turno"
+    }
+  },
+ 
+  "dashboard": {
+    "kpi": {
+      "employees": "Empleados",
+      "clients": "Clientes",
+      "projects": "Proyectos",
+      "events": "Eventos",
+      "payroll": "Nómina",
+      "reports": "Informes"
+    },
+    "revenue": {
+      "title": "Actualizaciones de ingresos",
+      "subtitle": "Resumen del beneficio",
+      "legend": {
+        "earnings": "Ganancias este mes",
+        "expense": "Gastos este mes"
+      },
+      "viewReport": "Ver informe completo"
+    },
+    "yearly": {
+      "title": "Desglose anual",
+      "delta": "+9% el año pasado"
+    },
+    "monthly": {
+      "title": "Ganancias mensuales"
+    }
+  }
+}
+
+
+

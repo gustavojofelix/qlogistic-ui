@@ -1,0 +1,55 @@
+name: Build & Deploy to ECS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Destroy
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        service: [Iam]
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      CODE_ROOT: src/Modules
+      SOLUTION_NAME: QubitLogistics
+
+    steps:
+      - name: ♻️ Cache Terraform plugins
+        uses: actions/cache@v4
+        with:
+          path: ~/.terraform.d/plugin-cache
+          key: terraform-${{ runner.os }}-${{ hashFiles('**/.terraform.lock.hcl') }}
+          restore-keys: terraform-${{ runner.os }}-
+
+      - name: 🧠 Infer environment from branch
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main) ENVIRONMENT="prod" ;;
+            stg) ENVIRONMENT="stg" ;;
+            *) ENVIRONMENT="dev" ;;
+          esac
+          echo "ENVIRONMENT=$ENVIRONMENT" >> "$GITHUB_ENV"
+
+      - name: ✨ Generate lowercase service name
+        id: name
+        run: echo "lower=$(echo '${{ matrix.service }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
+      - name: 📤 Deploy to ECS
+        uses: ./.github/actions/ecs-deploy
+        with:
+          action: "destroy"
+          environment: ${{ env.ENVIRONMENT }}
+          service_path: ${{ env.CODE_ROOT }}/${{ matrix.service }}
+          image_uri: "${{ secrets.ECR_REGISTRY }}/${{ steps.name.outputs.lower }}:latest"
+          aws_region: ${{ secrets.AWS_REGION }}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GH_PLATFORM_TOKEN }}

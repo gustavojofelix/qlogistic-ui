@@ -1,0 +1,6 @@
+{
+  "orders": {
+    "wizard": { "title": "Create Order", "next": "Next", "back": "Back", "finish": "Finish" },
+    "details": { "customer": "Customer", "serviceType": "Service Type" }
+  }
+}

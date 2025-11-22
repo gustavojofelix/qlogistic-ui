@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+.wrap {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+  min-height: 540px;
+}
+.left {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.right {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 12px;
+  min-width: 0; /* prevent overflow */
+}

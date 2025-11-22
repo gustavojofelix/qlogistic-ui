@@ -1,0 +1,80 @@
+<header class="top">
+  <div class="left">
+    <a class="brand" routerLink="/">
+      <img
+        src="/logo.svg"
+        alt="QLogistics"
+        onerror="this.replaceWith(document.createTextNode('QLogistics'))"
+      />
+    </a>
+
+    <nav class="primary">
+      <a routerLink="/dashboard">{{ 'nav.dashboard' | transloco }}</a>
+      <a routerLink="/orders">{{ 'nav.orders' | transloco }}</a>
+      <a routerLink="/drivers">{{ 'nav.drivers' | transloco }}</a>
+      <a routerLink="/tracking">{{ 'nav.tracking' | transloco }}</a>
+    </nav>
+  </div>
+
+  <div class="right">
+    <!-- Language selector -->
+    <label class="lang-picker">
+      <span class="sr-only">{{ 'lang.label' | transloco }}</span>
+      <select
+        title="{{ 'lang.label' | transloco }}"
+        [value]="lang.active"
+        (change)="onLangChange($event)"
+      >
+        <option *ngFor="let l of lang.langs" [value]="l">
+          {{ (('lang.' + l) | transloco) !== ('lang.' + l) ? (('lang.' + l) |
+          transloco) : (l | uppercase) }}
+        </option>
+      </select>
+    </label>
+
+    <button
+      class="icon"
+      type="button"
+      (click)="toggleTheme()"
+      [title]="'ui.toggleTheme' | transloco"
+    >
+      <span *ngIf="theme === 'light'">🌙</span>
+      <span *ngIf="theme === 'dark'">☀️</span>
+    </button>
+
+    <div
+      class="profile"
+      (keydown.escape)="menuOpen = false"
+      role="button"
+      tabindex="0"
+    >
+      <button
+        class="avatar"
+        type="button"
+        (click)="menuOpen = !menuOpen"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="menuOpen ? 'true' : 'false'"
+      >
+        <img
+          src="/avatar.png"
+          alt="Profile"
+          onerror="this.style.background='#ddd';this.alt='U';"
+        />
+      </button>
+
+      <div class="menu" *ngIf="menuOpen">
+        <div class="meta">
+          <strong>{{ auth.user()?.fullName || 'User' }}</strong>
+          <small>{{ auth.user()?.email || 'user@example.com' }}</small>
+        </div>
+        <a routerLink="/account">{{ 'ui.account' | transloco }}</a>
+        <a routerLink="/profile">{{ 'ui.profile' | transloco }}</a>
+        <a routerLink="/preferences">{{ 'ui.preferences' | transloco }}</a>
+        <hr />
+        <button type="button" (click)="logout()">
+          {{ 'ui.logout' | transloco }}
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

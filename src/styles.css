@@ -1,0 +1,40 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #eef0f3;
+  --brand: #5678ff;
+  --brand-600: #4b6afd;
+  --badge1: #f0f7ff;
+  --badge2: #fff6ed;
+  --badge3: #eefdf3;
+  --topnav-height: 56px;
+  --sidenav-width: 240px;
+}
+:root.dark {
+  --bg: #0f172a;
+  --panel: #101826;
+  --text: #e5e7eb;
+  --muted: #9aa4b2;
+  --border: #1f2a3a;
+  --brand: #6b8cff;
+  --brand-600: #5c7cf7;
+  --badge1: #0e2746;
+  --badge2: #2a1f12;
+  --badge3: #11231a;
+  --topnav-height: 56px;
+  --sidenav-width: 240px;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+}

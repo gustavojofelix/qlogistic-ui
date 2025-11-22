@@ -1,0 +1,13 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 6px 10px 6px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.muted {
+  color: var(--muted);
+}
